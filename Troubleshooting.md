@@ -33,3 +33,15 @@ This might be a problem with your X configuration.
    lxc config device add <your container's name here> X0 proxy bind=container connect=unix:<your new socket location here> listen=unix:/tmp/.X11-unix/X0 uid=1000 gid=1000 mode=0777 security.uid=1000 security.gid=1000
    ```
    3. If there is still no connection check for the socket on the container's side and if it is not under `/tmp/.X11-unix/X0` then do the same commands as above but replace the `listen=unix:/tmp/.X11-unix/X0` part of the second command with `listen=unix:<your new socket location here>`
+# No network connection
+This might indicate a problem with your internet or your LXC bridge configuration. LXC bridge management is outside of the scope of this program, refer to LXC documentation and guides in order to fix your problem! Remember your LXC container's name is the same as the one in the manager!
+# Errors when installing
+If you get some error similar to this `Error: Get "http://unix.socket/1.0": dial unix /var/lib/lxd/unix.socket: connect: connection refused`, you have 2 possible fixes
+1. You need to refresh your session for groups to update
+1. Use `lxd --debug --group lxd`
+
+Guide for users who chose the second option:
+1. If you get an error similar to this ```
+Error: Failed to start dqlite server: raft_start(): io: load closed segment 0000000000000002-0000000000000002: unexpected format version 8095768602490157155```
+    1. You have a problem with the LXD segments, to fix it navigate to `/var/lib/lxd/database/global` and remove the listed segments
+    1. Restart the LXD daemon
