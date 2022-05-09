@@ -1,4 +1,4 @@
-# Using the GUI installer
+# Preparing for installation
 You're going to need the following dependencies
 1. CMake
 2. GNU make
@@ -11,10 +11,6 @@ You're going to need the following dependencies
 
 When you have all of that set up you can move to the following:
 1. Run the `buildall.sh` script as your standard permission user
-2. Run `./ugm-gui-installer`
-3. Follow the steps
-
-If you don't want to use the script you can replicate all steps listed in it for your setup
 # Using the CLI installer
 1. Install lxd
     1. On Gentoo: `root # emerge lxd`
