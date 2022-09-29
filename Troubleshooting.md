@@ -1,4 +1,5 @@
 Here is a list of common errors and fixes
+
 # No audio
 If you have no audio inside of the container that might be a problem with you pulse audio configuration. Here is a fix:
 1. Test if pulse is working on the host
@@ -19,6 +20,7 @@ If you have no audio inside of the container that might be a problem with you pu
       - the `PULSE_SERVER` environment variable
       - `/home/<username>/.config/pulse/`
       - `/home/<username>/.pulse/`
+
 # No windows showing up
 This might be a problem with your X configuration. 
 1. Make sure your GPU supports the latest AMD/Intel/NVidia(non-free) drivers and that they can be found on the arch linux archive
@@ -33,8 +35,10 @@ This might be a problem with your X configuration.
    lxc config device add <your container's name here> X0 proxy bind=container connect=unix:<your new socket location here> listen=unix:/tmp/.X11-unix/X0 uid=1000 gid=1000 mode=0777 security.uid=1000 security.gid=1000
    ```
    3. If there is still no connection check for the socket on the container's side and if it is not under `/tmp/.X11-unix/X0` then do the same commands as above but replace the `listen=unix:/tmp/.X11-unix/X0` part of the second command with `listen=unix:<your new socket location here>`
+
 # No network connection
 This might indicate a problem with your internet or your LXC bridge configuration. LXC bridge management is outside of the scope of this program, refer to LXC documentation and guides in order to fix your problem! Remember your LXC container's name is the same as the one in the manager!
+
 # Errors when installing
 If you get some error similar to this `Error: Get "http://unix.socket/1.0": dial unix /var/lib/lxd/unix.socket: connect: connection refused`, you have 2 possible fixes
 1. You need to refresh your session for groups to update
