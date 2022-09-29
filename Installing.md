@@ -11,6 +11,7 @@ You're going to need the following dependencies
 
 When you have all of that set up you can move to the following:
 1. Run the `buildall.sh` script as your standard permission user
+
 # Using the CLI installer
 1. Install lxd
     1. On Gentoo: `root # emerge lxd`
@@ -23,6 +24,7 @@ When you have all of that set up you can move to the following:
 1. If everything until here was successful, run the `user $ lxc launch images:archlinux <system-name-here>`, this will create a container with a given name
 1. Run `user $ ./ugm-cli-install.sh`, this will start the installer, follow the steps and provide the correct information
 1. By the end of the install script you would have a fully functional system and can move to using the managers and as always, if there are any problems go to [Troubleshooting](https://github.com/MadLadSquad/UntitledLinuxGameManager/wiki/Troubleshooting), and if they aren't listed here, create an issue
+
 # Installing the managers
 You can run a the `user $ ./buildall.sh` script to build all installers and managers, otherwise
 
@@ -39,6 +41,7 @@ user $ cd GUI/ && mkdir build && cd build && cmake -G "Unix Makefiles" ..
 user $ make -j <number of compute jobs> 
 user $ cp ugm-gui ../../../
 ```
+
 ## Usage
 For the cli manager use the `ugm-cli` utility, for the gui `ugm-gui`
 
