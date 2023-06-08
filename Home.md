@@ -1,1 +1,1 @@
-Welcome to the UntitledLinuxGameManager wiki!
+Welcome to the UntitledGameSystemManager wiki!
