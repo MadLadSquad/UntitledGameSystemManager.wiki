@@ -19,11 +19,11 @@ When you have all of that set up you can move to the following:
     1. On Debian/Ubuntu: `root # apt install lxd`
 1. Run the `user $ ./copy-scripts.sh` script, it will copy all the needed files and create the necessary folders
 1. Run the `root # ./ugm-cli-prepare-install.sh` script, this should only be run once per installation of the manager on the system
-1. Add the following to the `PATH` environment variable `export PATH=~/.config/UntitledLinuxGamingManager/scripts/:$PATH`
+1. Add the following to the `PATH` environment variable `export PATH=~/.config/UntitledGameSystemManager/scripts/:$PATH`
 1. You might have some audio and networking problems, restart your computer and if you still have them go to the [Troubleshooting](https://github.com/MadLadSquad/UntitledLinuxGameManager/wiki/Troubleshooting) entry
 1. If everything until here was successful, run the `user $ lxc launch images:archlinux <system-name-here>`, this will create a container with a given name
 1. Run `user $ ./ugm-cli-install.sh`, this will start the installer, follow the steps and provide the correct information
-1. By the end of the install script you would have a fully functional system and can move to using the managers and as always, if there are any problems go to [Troubleshooting](https://github.com/MadLadSquad/UntitledLinuxGameManager/wiki/Troubleshooting), and if they aren't listed here, create an issue
+1. By the end of the install script you would have a fully functional system and can move to using the managers and as always, if there are any problems go to [Troubleshooting](https://github.com/MadLadSquad/UntitledGameSystemManager/wiki/Troubleshooting), and if they aren't listed here, create an issue
 
 # Installing the managers
 You can run a the `user $ ./buildall.sh` script to build all installers and managers, otherwise
