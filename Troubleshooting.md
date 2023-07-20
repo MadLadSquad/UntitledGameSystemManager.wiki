@@ -37,7 +37,13 @@ This might be a problem with your X configuration.
    3. If there is still no connection check for the socket on the container's side and if it is not under `/tmp/.X11-unix/X0` then do the same commands as above but replace the `listen=unix:/tmp/.X11-unix/X0` part of the second command with `listen=unix:<your new socket location here>`
 
 # No network connection
-Run the `ugm-network-check` script, which checks your network and can sometimes fix network issues related to switching the type of internet interface(WLAN to LAN and vice versa). It's recommended that you run the script every time you change your network adapter or the manner in which you receive internet.
+Sometimes your configuration of LXD may be at fault, resulting in your container not having a network connection. To diagnose this, check out the following:
+1. Ping a site like google on your host system to check if you have internet
+1. Restart your container and check again. If it doesn't work, restart LXD, restart your container again and check again
+1. If it still does not work, run `ip route get 1.1.1.1 | sed -nr 's/.*dev ([^\ ]+).*/\1/p'`, which will return the name of your current network adapter. Wireless adapters usually have a name starting with `wlan`, while wired adapters usually start with `eth`. If you changed the way you interact with the internet, changing the adapter or the type of interface you use to receive it, you might need to change some LXD settings
+
+## Changing LXD network configuration when changing adapter
+Wireless adapters, i.e. starting with `wlan` should run over a bridge. If you previously used a wired connection, you need to change your LXD network configuration to run over a bridge.
 
 # Errors when installing
 If you get some error similar to this `Error: Get "http://unix.socket/1.0": dial unix /var/lib/lxd/unix.socket: connect: connection refused`, you have 2 possible fixes
