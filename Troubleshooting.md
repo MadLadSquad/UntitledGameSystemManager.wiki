@@ -55,3 +55,6 @@ Guide for users who chose the second option:
 Error: Failed to start dqlite server: raft_start(): io: load closed segment 0000000000000002-0000000000000002: unexpected format version 8095768602490157155```
     1. You have a problem with the LXD segments, to fix it navigate to `/var/lib/lxd/database/global` and remove the listed segments
     1. Restart the LXD daemon
+
+# Error when creating a new container
+If you get the following error: `Error: Failed to create the following container: my-container Error: Error getting container with the following name: my-container; Error code: -2` in the CLI output of the manager when creating a new container, make sure to compile the `xdelta` with the `lzma` feature. On Gentoo systems, the package will have the `lzma` USE flag available for configuration.
