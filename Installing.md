@@ -9,17 +9,18 @@ You're going to need the following dependencies
 7. You need to be running a still supported Intel, AMD or Nvidia GPU
 8. Bash
 
-# Using the CLI installer
-1. Install lxd
+
+# Compiling the manager
+1. Install LXD
     1. On Gentoo: `root # emerge lxd`
     1. On Arch: `root # pacman -S lxd`
     1. On Debian/Ubuntu: `root # apt install lxd`
-1. Run the `user $ ./copy-scripts.sh` script, it will copy all the needed files and create the necessary folders
-1. Run the `root # ./ugm-cli-prepare-install.sh` script, this should only be run once per installation of the manager on the system
+
+Next, install the application. This is a standard [UntitledImGuiFramework](https://github.com/MadLadSquad/UntitledImGuiFramework) application, check out the documentation [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Distributing-the-framework-in-a-package-manager).
+
+# Using the CLI installer
+1. If it's your first time configuring LXD, we have a handy script that will configure it for you automatically, simply run `root # ./ugm-cli-prepare-install.sh`. It can be found under the `$installprefix/share/config/UntitledGameSystemManager/Dist/`
 1. Add the following to the `PATH` environment variable `export PATH=~/.config/UntitledGameSystemManager/scripts/:$PATH`
 1. You might have some audio and networking problems, restart your computer and if you still have them go to the [Troubleshooting](https://github.com/MadLadSquad/UntitledGameSystemManager/wiki/Troubleshooting) entry
 1. Now open the game manager and create a container using the GUI
 1. By the end of the installation script you would have a fully functional system and can move to using the managers and as always, if there are any problems go to [Troubleshooting](https://github.com/MadLadSquad/UntitledGameSystemManager/wiki/Troubleshooting), and if they aren't listed here, create an issue
-
-# Compiling the manager
-This is a standard [UntitledImGuiFramework](https://github.com/MadLadSquad/UntitledImGuiFramework) application, check out the documentation [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Distributing-the-framework-in-a-package-manager).
