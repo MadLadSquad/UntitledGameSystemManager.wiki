@@ -1,5 +1,6 @@
 # Preparing for installation
 You're going to need the following dependencies
+
 1. CMake
 2. GNU make
 3. A C++ 17 compiler with a compatible standard library(GCC, clang)
