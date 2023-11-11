@@ -1,14 +1,14 @@
 Here is a list of common errors and fixes
 
 # No audio
-If you have no audio inside of the container that might be a problem with you pulse audio configuration. Here is a fix:
+If you have no audio inside the container that might be a problem with you pulse audio configuration. Here is a fix:
 
 1. Test if pulse is working on the host
 1. Try to update pulse on the container and the host to the latest version
 1. Restart and check if pulse still works on the host
 1. If pulse still doesn't work on the container, it may be caused by a socket issue
     1. Check if the variable `XDG_RUNTIME_DIR` is not empty and defined in the environment variables list
-    1. If it is re-add the socket with the following commands
+    1. If it is, re-add the socket with the following commands
     ```
     lxc config device remove <your container's name here> PASocket1
     lxc config device add <your container's name here> PASocket1 proxy bind=container "connect=unix:${XDG_RUNTIME_DIR}/pulse/native" listen=unix:/pulse-native uid=1000 gid=1000 mode=0777 security.uid=1000 security.gid=1000
@@ -46,10 +46,13 @@ Sometimes your configuration of LXD may be at fault, resulting in your container
 1. If it still does not work, run `ip route get 1.1.1.1 | sed -nr 's/.*dev ([^\ ]+).*/\1/p'`, which will return the name of your current network adapter. Wireless adapters usually have a name starting with `wlan`, while wired adapters usually start with `eth`. If you changed the way you interact with the internet, changing the adapter or the type of interface you use to receive it, you might need to change some LXD settings
 
 ## Changing LXD network configuration when changing adapter
-Wireless adapters, i.e. starting with `wlan` should run over a bridge. If you previously used a wired connection, you need to change your LXD network configuration to run over a bridge.
+Wireless adapters, i.e. starting with `wlan` should run over a bridge. If you previously used a wired connection, 
+you need to change your LXD network configuration to run over a bridge.
 
 # Errors when installing
-If you get some error similar to this `Error: Get "http://unix.socket/1.0": dial unix /var/lib/lxd/unix.socket: connect: connection refused`, you have 2 possible fixes
+If you get some error similar to this 
+`Error: Get "http://unix.socket/1.0": dial unix /var/lib/lxd/unix.socket: connect: connection refused`, 
+you have 2 possible fixes
 
 1. You need to refresh your session for groups to update
 1. Use `lxd --debug --group lxd`
@@ -66,4 +69,5 @@ If you get the following error:
 ```
 Error: Failed to create the following container: my-container Error: Error getting container with the following name: my-container; Error code: -2
 ```
-in the CLI output of the manager, when creating a new container, make sure to compile the `xdelta` with the `lzma` feature. On Gentoo systems, the package will have the `lzma` USE flag available for configuration.
+in the CLI output of the manager, when creating a new container, make sure to compile the `xdelta` with the `lzma` 
+feature. On Gentoo systems, the package will have the `lzma` USE flag available for configuration.
