@@ -12,15 +12,15 @@ You're going to need the following dependencies
 
 
 # Compiling the manager
-1. Install LXD
-    1. On Gentoo: `root # emerge lxd`
-    1. On Arch: `root # pacman -S lxd`
-    1. On Debian/Ubuntu: `root # apt install lxd`
+1. Install Incus
+    1. On Gentoo: `root # emerge incus`
+    1. On Arch: `root # pacman -S incus`
+    1. On Debian/Ubuntu: `root # apt install incus`
 
 Next, install the application. This is a standard [UntitledImGuiFramework](https://github.com/MadLadSquad/UntitledImGuiFramework) application, check out the documentation [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Distributing-the-framework-in-a-package-manager).
 
 # Using the CLI installer
-1. If it's your first time configuring LXD, we have a handy script that will configure it for you automatically, simply run `root # ./ugm-cli-prepare-install.sh`. It can be found under the `$installprefix/share/config/UntitledGameSystemManager/Dist/`
+1. If it's your first time configuring Incus, we have a handy script that will configure it for you automatically, simply run `root # ./ugm-cli-prepare-install.sh`. It can be found under the `$installprefix/share/config/UntitledGameSystemManager/Dist/`
 1. Add the following to the `PATH` environment variable `export PATH=~/.config/UntitledGameSystemManager/scripts/:$PATH`
 1. You might have some audio and networking problems, restart your computer and if you still have them go to the [Troubleshooting](https://github.com/MadLadSquad/UntitledGameSystemManager/wiki/Troubleshooting) entry
 1. Now open the game manager and create a container using the GUI
