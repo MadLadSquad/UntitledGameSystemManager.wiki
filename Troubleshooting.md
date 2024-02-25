@@ -33,8 +33,8 @@ This might be a problem with your X configuration.
     1. Find the new location of the X socket
     1. Execute the following commands, they will remove and re-add the socket to the container
     ```
-    lxc config device remove <your container's name here> X0
-    lxc config device add <your container's name here> X0 proxy bind=container connect=unix:<your new socket location here> listen=unix:/tmp/.X11-unix/X0 uid=1000 gid=1000 mode=0777 security.uid=1000 security.gid=1000
+    incus config device remove <your container's name here> X0
+    incus config device add <your container's name here> X0 proxy bind=container connect=unix:<your new socket location here> listen=unix:/tmp/.X11-unix/X0 uid=1000 gid=1000 mode=0777 security.uid=1000 security.gid=1000
     ```
     3. If there is still no connection check for the socket on the container's side and if it is not under `/tmp/.X11-unix/X0` then do the same commands as above but replace the `listen=unix:/tmp/.X11-unix/X0` part of the second command with `listen=unix:<your new socket location here>`
 
