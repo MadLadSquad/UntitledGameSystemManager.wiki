@@ -7,9 +7,9 @@ You're going to need the following dependencies
 4. Have the glxinfo utility installed
 5. You need to be running PulseAudio
 6. You need to be running X11
-7. You need to be running a still supported Intel, AMD or Nvidia GPU
+7. You need to be running a still supported Intel, AMD, or Nvidia GPU
 8. Bash
-
+9. Golang
 
 # Compiling the manager
 1. Install Incus
@@ -17,7 +17,16 @@ You're going to need the following dependencies
     1. On Arch: `root # pacman -S incus`
     1. On Debian/Ubuntu: `root # apt install incus`
 
-Next, install the application. This is a standard [UntitledImGuiFramework](https://github.com/MadLadSquad/UntitledImGuiFramework) application, check out the documentation [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Distributing-the-framework-in-a-package-manager).
+This is a standard [UntitledImGuiFramework](https://github.com/MadLadSquad/UntitledImGuiFramework) project. Building instructions can be found 
+[here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Collaborating-on-a-project-with-the-framework#setting-up-another-persons-project).
+
+Before compiling the project, make sure you have compiled the incus bindings using Golang. By executing the following commands:
+```sh
+cd IncusBindings || exit
+go get . || exit
+go build -o libUGM_Incus_InternalFuncs.so -buildmode=c-shared . || exit
+cd .. || exit
+```
 
 # Using the CLI installer
 1. If it's your first time configuring Incus, we have a handy script that will configure it for you automatically, simply run `root # ./ugm-cli-prepare-install.sh`. It can be found under the `$installprefix/share/config/UntitledGameSystemManager/Dist/`
