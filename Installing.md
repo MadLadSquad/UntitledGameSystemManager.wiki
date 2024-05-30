@@ -1,3 +1,9 @@
+# Gentoo and Funtoo Linux users
+Subscribe to the [UntitledDesktopOverlay](https://github.com/MadLadSquad/UntitledDesktopOverlay). After that, install the package:
+```
+root # emerge untitled-game-system-manager
+```
+
 # Preparing for installation
 You're going to need the following dependencies
 
@@ -12,6 +18,7 @@ You're going to need the following dependencies
 9. Golang
 
 # Compiling the manager
+
 1. Install Incus
     1. On Gentoo: `root # emerge incus`
     1. On Arch: `root # pacman -S incus`
@@ -29,6 +36,7 @@ cd .. || exit
 ```
 
 # Using the CLI installer
+
 1. If it's your first time configuring Incus, we have a handy script that will configure it for you automatically, simply run `root # ./ugm-cli-prepare-install.sh`. It can be found under the `$installprefix/share/config/UntitledGameSystemManager/Dist/`
 1. Add the following to the `PATH` environment variable `export PATH=~/.config/UntitledGameSystemManager/scripts/:$PATH`
 1. You might have some audio and networking problems, restart your computer and if you still have them go to the [Troubleshooting](https://github.com/MadLadSquad/UntitledGameSystemManager/wiki/Troubleshooting) entry
