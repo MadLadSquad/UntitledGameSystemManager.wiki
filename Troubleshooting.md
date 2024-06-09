@@ -1,4 +1,4 @@
-Here is a list of common errors and fixes
+Here is a list of common errors and their fixes.
 
 # No audio
 If you have no audio inside the container, that might be a problem with your pulse audio configuration. Here is a fix:
@@ -28,8 +28,8 @@ This might be a problem with your X configuration.
 1. Make sure your GPU supports the latest AMD/Intel/NVidia(non-free) drivers and that they can be found on the arch linux archive
 1. Make sure you have the `DISPLAY` environment variable set to `:0`, this indicates to GUI programs what display they should display a window to(do this on both the host and on the container)
 1. Make sure you have the right access control settings for X set on the host, run the command `xhost +local:` to enable it
-1. Make sure your GPU drivers are at the same version on the host and container(especially for NVidia users), if they are not us the update command from the GUI or CLI to install the same one as is on the host
-1. This is a very rare issue but make sure your X socket is located under `/tmp/.X11-unix/`. If it isn't, do the following:
+1. Make sure your GPU drivers are at the same version on the host and container(especially for NVidia users), if they are not use the update command from the GUI to install the same one as is on the host
+1. This is a very rare issue, but make sure your X socket is located under `/tmp/.X11-unix/`. If it isn't, do the following:
     1. Find the new location of the X socket
     1. Execute the following commands, they will remove and re-add the socket to the container
     ```
@@ -50,7 +50,7 @@ Wireless adapters, i.e. starting with `wlan` should run over a bridge. If you pr
 you need to change your Incus network configuration to run over a bridge.
 
 # Errors when installing
-If you get some error similar to this 
+If you get some error similar to this:
 `Error: Get "http://unix.socket/1.0": dial unix /var/lib/incus/unix.socket: connect: connection refused`, 
 you have 2 possible fixes
 
@@ -59,15 +59,14 @@ you have 2 possible fixes
 
 Guide for users who chose the second option:
 
-1. If you get an error similar to this ```
-Error: Failed to start dqlite server: raft_start(): io: load closed segment 0000000000000002-0000000000000002: unexpected format version 8095768602490157155```
-    1. You have a problem with the Incus segments, to fix it navigate to `/var/lib/incus/database/global` and remove the listed segments
+1. If you get an error similar to this: `Error: Failed to start dqlite server: raft_start(): io: load closed segment 0000000000000002-0000000000000002: unexpected format version 8095768602490157155`
+    1. You have a problem with the Incus segments. To fix it, navigate to `/var/lib/incus/database/global` and remove the listed segments
     1. Restart the Incus daemon
 
 # Error when creating a new container
-If you get the following error: 
+If you get the following error:
 ```
 Error: Failed to create the following container: my-container Error: Error getting container with the following name: my-container; Error code: -2
 ```
-in the CLI output of the manager, when creating a new container, make sure to compile the `xdelta` with the `lzma` 
+in the CLI output of the manager, when creating a new container, make sure to compile the `xdelta` library with the `lzma`
 feature. On Gentoo systems, the package will have the `lzma` USE flag available for configuration.

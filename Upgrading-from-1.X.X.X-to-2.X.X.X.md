@@ -15,7 +15,7 @@ After that, make sure your user is in the `incus` and `incus-admin` groups:
 
 At this point, it is recommended to reboot/log out of the session to update the groups.
 
-Finally, start the Incus daemon and start it by default:
+Finally, start the Incus daemon set it to launch by default:
 
 1. OpenRC: `root # /etc/init.d/incus start && rc-service add incus default`
 1. SystemD: `root # systemctl start incus.service && systemctl enable incus.service`
@@ -56,7 +56,7 @@ Stop the Incus service:
 1. OpenRC: `root # /etc/init.d/incus stop`
 1. SystemD: `root # systemctl stop incus.service`
 
-Next, run the Incus daemon from a terminal: `root # incusd`
+Next, run the Incus daemon from a terminal: `root # incusd`.
 
 This should produce an understandable error. One of the most common ones is the following:
 ```
@@ -68,7 +68,7 @@ export INCUS_OVMF_PATH=/usr/share/edk2-ovmf
 ```
 Check with your local system, as it's usually either `edk2` or `edk2-ovmf`. Additionally, make sure you have the `edk2-ovmf` package installed.
 
-With the new environment variable, the empty container should be created without an issue
+With the new environment variable, the empty container should be created without an issue.
 
 ### Transferring the VM
 Do the following:
