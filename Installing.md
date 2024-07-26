@@ -1,4 +1,4 @@
-# Gentoo and Funtoo Linux users
+# Gentoo Linux users
 Subscribe to the [UntitledDesktopOverlay](https://github.com/MadLadSquad/UntitledDesktopOverlay). After that, install the package:
 ```
 root # emerge untitled-game-system-manager
