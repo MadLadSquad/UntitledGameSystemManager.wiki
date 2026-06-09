@@ -1,6 +1,6 @@
-Recently, the larger [LXD](https://canonical.com/lxd) project was transferred to Canonical. Due to a change in licensing after the transition, LXD is no longer viable to use, however a fork of [LXD](https://canonical.com/lxd) called [incus](https://linuxcontainers.org/incus/) was made by the original development team, which we can safely consume.
+Recently, the larger [LXD](https://canonical.com/lxd) project was transferred to Canonical. Due to a change in licensing after the transition, LXD is no longer viable to use; however, a fork of [LXD](https://canonical.com/lxd) called [incus](https://linuxcontainers.org/incus/) was made by the original development team, which we can safely consume.
 
-However, this means that updating the manager is not as straight forward as it may seem. In this guide, we will help you transition your `v1.X.X.X` install to `v2.X.X.X`
+However, this means that updating the manager is not as straightforward as it may seem. In this guide, we will help you transition your `v1.X.X.X` install to `v2.X.X.X`.
 
 ## Install incus
 First, install incus:
@@ -15,18 +15,18 @@ After that, make sure your user is in the `incus` and `incus-admin` groups:
 
 At this point, it is recommended to reboot/log out of the session to update the groups.
 
-Finally, start the Incus daemon set it to launch by default:
+Finally, start the Incus daemon and set it to launch by default:
 
 1. OpenRC: `root # /etc/init.d/incus start && rc-service add incus default`
-1. SystemD: `root # systemctl start incus.service && systemctl enable incus.service`
+1. systemd: `root # systemctl start incus.service && systemctl enable incus.service`
 
 Next, set up the incus daemon:
 
 1. Initialise the daemon: `incus admin init --auto --storage-backend=dir`
 1. Set up the network bridge settings: `incus network set incusbr0 ipv6.nat=false ipv6.address=none`
-1. Restart the daemon: 
+1. Restart the daemon:
    1. OpenRC: `root # /etc/init.d/incus restart`
-   1. SystemD: `root # systemctl restart incus.service`
+   1. systemd: `root # systemctl restart incus.service`
 
 ## Transfer containers from LXD to Incus
 First, we have to connect LXD with Incus:
@@ -39,10 +39,10 @@ First, we have to connect LXD with Incus:
 1. Finally, close the connection: `lxc config unset core.https_address && incus config unset core.https_address`
 
 ## Update the application
-Now, update the application to `v2.X.X.X`. All code referencing LXD has now been transferred to incus, so nothing much has to be done.
+Now, update the application to `v2.X.X.X`. All code referencing LXD has now been transferred to incus, so not much has to be done.
 
 ## Bonus: Transferring virtual machines from LXD to Incus
-This bonus chapter is made for users that also have LXD VMs that they want to transfer to Incus.
+This bonus chapter is for users who also have LXD VMs that they want to transfer to Incus.
 
 ### Creating a test VM
 First, we need to check if Incus is capable of creating a VM. Simply run `incus create test-vm --vm --empty`. If the VM was created successfully, go to the next heading.
@@ -60,7 +60,7 @@ Next, run the Incus daemon from a terminal: `root # incusd`.
 
 This should produce an understandable error. One of the most common ones is the following:
 ```
-ERROR  [2024-02-26T18:56:09+02:00] Unable to run feature checks during QEMU initialization: Unable to locate a UEFI firmware
+ERROR  [2024-02-26T18:56:09+02:00] Unable to run feature checks during QEMU initialisation: Unable to locate a UEFI firmware
 ```
 This is fixed by adding an environment variable that points to the `edk2` directory that holds the `OVMF_CODE.fd` & `OVMF_VARS.fd` files:
 ```
