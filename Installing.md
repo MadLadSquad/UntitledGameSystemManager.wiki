@@ -37,7 +37,7 @@ cd .. || exit
 
 # Using the CLI installer
 
-1. If it's your first time configuring Incus, we have a handy script that will configure it for you automatically. Simply run `root # ./ugm-cli-prepare-install.sh`. It can be found under the `$installprefix/share/config/UntitledGameSystemManager/Dist/`
+1. If it's your first time configuring Incus, we have a handy script that will configure it for you automatically. Simply run `root # ./ugm-cli-prepare-install.sh`. It can be found under `$installprefix/share/config/UntitledGameSystemManager/Dist/`.
 1. Add the following to the `PATH` environment variable `export PATH=~/.config/UntitledGameSystemManager/scripts/:$PATH`
 1. You might have some audio and networking problems. Restart your computer and go to the [Troubleshooting](https://github.com/MadLadSquad/UntitledGameSystemManager/wiki/Troubleshooting) entry if they persist
 1. Now, open the game manager and create a container using the GUI

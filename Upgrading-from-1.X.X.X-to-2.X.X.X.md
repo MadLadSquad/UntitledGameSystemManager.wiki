@@ -83,7 +83,7 @@ Do the following:
 1. Paste the token output into the wizard
 1. Select option `2` for a virtual machine
 1. Set the name of the VM
-1. Find the location of the image of your LXD VM, usually under `/var/lib/incus/virtual-machines/<insert-vm-name>/<image-name>.img`
+1. Find the location of the image of your LXD VM, usually under `/var/lib/lxd/virtual-machines/<insert-vm-name>/<image-name>.img`.
 1. Paste the location into the wizard
 1. Disable UEFI Secure Boot
 1. Select option `3` and set your CPU core allowance. Example: `limits.cpu=12`
